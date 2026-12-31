@@ -8,10 +8,12 @@ Description: Provides curated Global Warming Potential (GWP) values from
     documented naming variants (IUPAC/common names, per-report naming
     changes, EPA/data.gov naming, ASHRAE refrigerant numbers, and trade names),
     refrigerant blend compositions and GWPs, and CO2-equivalent conversion
-    utilities. Values are drawn from official IPCC source tables, with 
-    corrections applied for two substances where the published table is 
-    known to contain errors; see the package vignette for details and 
-    source-by-source provenance notes.
+    utilities. Values come mainly from the EPA/data.gov compilation of IPCC
+    GWPs, with documented additions from IPCC and Greenhouse Gas Protocol
+    tables. Blend GWPs are calculated from their components. Corrected values
+    are used for two substances where the published IPCC table is known to
+    contain errors; see the package vignette for details and source-by-source
+    provenance notes.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
