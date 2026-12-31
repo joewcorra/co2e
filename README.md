@@ -7,8 +7,9 @@
 Curated IPCC Global Warming Potential (GWP) values, gas name
 standardization, and CO2-equivalent conversion for R.
 
-Values are verified against final published IPCC source tables (AR4-AR6)
-rather than taken from secondary compilations. See
+Values come mainly from the EPA/data.gov compilation of IPCC AR4-AR6 GWPs,
+with documented additions from IPCC and GHG Protocol tables. Blend GWPs are
+calculated from their components. See
 `vignette("provenance", package = "co2e")` for source-by-source notes.
 
 ## Installation
