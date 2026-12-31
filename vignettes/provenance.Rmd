@@ -41,6 +41,13 @@ build (see `data-raw/build_data.R`), and the blend trade names from
 `blend_composition.csv`. One trade name is left out: "GHG", listed for R-406A,
 because in most datasets it means "greenhouse gas".
 
+The ASHRAE refrigerant numbers for single substances were checked against
+Annex V.2.1 of the
+[IPCC/TEAP Special Report on Safeguarding the Ozone Layer](https://www.ipcc.ch/site/assets/uploads/2018/03/sroc_a5-1.pdf)
+(2005), which lists 27 of the 29. The HFOs are newer than that report: R-1234yf
+is from an EPA rule and R-1234ze(E) from the manufacturer. ASHRAE Standard 34
+itself was not consulted. The `note` column gives the source for each number.
+
 ## AR6 values are taken from the final published tables
 
 IPCC AR6 WGI Chapter 7 Supplementary Material, Table 7.SM.7, as hosted on 

@@ -17,14 +17,3 @@ and IPCC AR6 Table 7.SM.7. A German Environment Agency table gives isobutane as
 - [ ] If a citable value turns up, add it to `data-raw/gwp_shortlist_epa.csv`
       with its `source`, then rerun `data-raw/build_data.R`. A published value
       replaces the assumption automatically.
-
-## Verify the ASHRAE refrigerant numbers
-
-The 31 `ashrae_number` rows in `data-raw/gas_synonyms_seed.csv` were written
-from general knowledge, not copied from a source.
-
-- [ ] Check each row against ASHRAE Standard 34 or another published list.
-- [ ] Record that source in the `note` column and in `vignettes/provenance.Rmd`.
-
-Check the less regular ones first: R-744 (CO2), R-744A (N2O), R-50 (CH4),
-R-12B1 (Halon-1211), R-13B1 (Halon-1301), R-C318 (PFC-C-318), and R-43-10mee.
