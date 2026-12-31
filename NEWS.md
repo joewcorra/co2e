@@ -1,4 +1,4 @@
-# co2e (development version)
+# co2e 0.2.0
 
 * Refrigerant blends are now supported. The new `blend_composition` dataset
   gives the components of 53 blends from the EPA SNAP table, and `gases`
