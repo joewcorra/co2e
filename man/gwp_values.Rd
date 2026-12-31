@@ -11,13 +11,17 @@ A tibble with columns:
 \item{ar}{Assessment report: \code{"AR4"}, \code{"AR5"}, or \code{"AR6"}.}
 \item{horizon}{Time horizon in years: \code{20}, \code{100}, or \code{500}.}
 \item{gwp}{Global Warming Potential (dimensionless, relative to CO2).}
-\item{source}{Citation for this row's value.}
+\item{source}{Citation for this row's value, or a note that it was
+calculated from blend components.}
 }
 }
 \source{
 EPA/data.gov IPCC AR4-AR6 GWPs, doi:10.23719/1529821; AR6 methane
 fossil/non-fossil split from GHG Protocol Global Warming Potential
-Values (August 2024).
+Values (August 2024); AR6 HFO-1234ze(E) from IPCC AR6 WGI Chapter 7
+Supplementary Material, Table 7.SM.7; AR4 ethane, propane, butane, and
+propylene from IPCC AR4 WGI Chapter 2, Table 2.15. Blend compositions from EPA SNAP,
+\url{https://www.epa.gov/snap/compositions-refrigerant-blends}.
 }
 \usage{
 gwp_values
@@ -25,5 +29,13 @@ gwp_values
 \description{
 Long-format lookup table: one row per gas x IPCC Assessment Report x time
 horizon.
+}
+\details{
+Refrigerant blend values are calculated, not published: each is the
+mass-weighted mean of the blend's component GWPs, using the mass fractions
+in \link{blend_composition}. A blend is included only when every component has a
+GWP for that report and horizon, with one exception: isobutane, propylene, and
+isopentane are assumed to be zero where no citable GWP exists. The \code{source}
+column names any component assumed to be zero.
 }
 \keyword{datasets}

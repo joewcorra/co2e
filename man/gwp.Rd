@@ -7,9 +7,9 @@
 gwp(gas, ar = "AR6", horizon = 100)
 }
 \arguments{
-\item{gas}{Character vector of gas identifiers (e.g. \code{"HFC-134a"}). Must
-match \code{gases$gas_id} exactly - use \code{\link[=standardize_gas]{standardize_gas()}} first if your
-input data uses non-canonical names.}
+\item{gas}{Character vector of gas identifiers (e.g. \code{"HFC-134a"} or
+\code{"R-410A"}). Must match \code{gases$gas_id} exactly - use \code{\link[=standardize_gas]{standardize_gas()}}
+first if your input data uses non-canonical names.}
 
 \item{ar}{Assessment report: one of \code{"AR4"}, \code{"AR5"}, \code{"AR6"}.}
 
@@ -20,11 +20,19 @@ A numeric vector the same length as \code{gas}. Returns \code{NA} with a
 warning for any gas/AR/horizon combination not present in \code{gwp_values}.
 }
 \description{
-Returns the GWP for one or more gases from a given IPCC Assessment Report
-and time horizon. Vectorized over \code{gas}.
+Returns the GWP for one or more gases or refrigerant blends from a given
+IPCC Assessment Report and time horizon. Vectorized over \code{gas}.
+}
+\details{
+Blend GWPs are the mass-weighted mean of the component GWPs; see
+\link{blend_composition}. A blend with any component that has no GWP for
+the requested report and horizon returns \code{NA}, and the warning names the missing components.
+Isobutane, propylene, and isopentane are assumed to be zero in blends where
+no citable GWP exists; see \link{gwp_values}.
 }
 \examples{
 gwp("HFC-134a", ar = "AR6", horizon = 100)
 gwp(c("CO2", "CH4", "HFC-32"), ar = "AR5", horizon = 100)
+gwp("R-410A", ar = "AR4", horizon = 100)
 
 }

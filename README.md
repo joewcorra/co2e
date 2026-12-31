@@ -29,21 +29,29 @@ as_co2e(10, gas = "HFC-134a", ar = "AR6", horizon = 100)
 # Look up a GWP directly
 gwp(c("CO2", "CH4", "HFC-32"), ar = "AR6", horizon = 100)
 
+# Refrigerant blends work the same way
+gwp("R-410A", ar = "AR4", horizon = 100)
+
 # Compare a gas's GWP across assessment reports
 gwp_compare("CFC-11")
 
 # Standardize non-canonical gas names before lookup
-standardize_gas(c("HFC-134a", "Trichlorofluoromethane", "not a real gas"))
+standardize_gas(c("HFC-134a", "R-134a", "Puron", "not a real gas"))
 ```
 
 `standardize_gas()` matches against canonical gas IDs and documented
-naming variants (IUPAC/common names, per-report naming changes, and
-EPA/data.gov naming). Refrigerant blends and ASHRAE R-number naming (e.g.
-`"R-134a"`) are not yet supported and will return `"unmatched"`.
+naming variants (IUPAC/common names, per-report naming changes, EPA/data.gov
+naming, ASHRAE refrigerant numbers, and blend trade names). Anything else
+returns `"unmatched"`; names are never guessed.
 
 ## Scope
 
-- Single substances only — no refrigerant blends yet.
+- Single substances, plus 53 refrigerant blends from the EPA SNAP table
+  (`blend_composition`). Blend GWPs are calculated from component GWPs.
+  At 100 years, 48 blends have one in AR4, 41 in AR5, and 52 in AR6. The rest
+  contain a component with no GWP for that report and return `NA` with a
+  warning. Trace isobutane, propylene, and isopentane are assumed to be zero
+  where no citable GWP exists; the `source` column says where.
 - GWP values for the 20-, 100-, and 500-year time horizons across AR4,
   AR5, and AR6.
 

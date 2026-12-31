@@ -19,7 +19,13 @@ Matches input names against \code{gases$gas_id} first, then against
 insensitive) comparison. No fuzzy matching is performed - an unmatched
 name returns \code{NA}, it is never guessed at.
 }
+\details{
+Documented names include ASHRAE refrigerant numbers (\code{"R-134a"}) and
+refrigerant blend trade names (\code{"Puron"}). Blends use their ASHRAE number as
+\code{gas_id}, so \code{"R410a"} matches \code{"R-410A"}. A matched blend may still have no
+GWP; see \link{blend_composition}.
+}
 \examples{
-standardize_gas(c("HFC-134a", "R-134a", "not a real gas"))
+standardize_gas(c("HFC-134a", "R-134a", "R410a", "Puron", "not a real gas"))
 
 }

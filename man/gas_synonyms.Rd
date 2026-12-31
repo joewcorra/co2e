@@ -10,14 +10,16 @@ A tibble with columns:
 \item{gas_id}{Canonical gas identifier, joins to \code{gases$gas_id}.}
 \item{synonym}{An alternate name.}
 \item{synonym_type}{One of \code{"common_name"}, \code{"ar_naming_variant"},
-\code{"formatting_variant"}, \code{"epa_name"}.}
+\code{"formatting_variant"}, \code{"epa_name"}, \code{"ashrae_number"},
+\code{"trade_name"}.}
 \item{note}{Free-text provenance/context for this synonym.}
 }
 }
 \source{
 Documented naming variants from GHG Protocol Global Warming
 Potential Values (August 2024) footnotes, IPCC AR6 Table 7.SM.7, and
-EPA/data.gov naming.
+EPA/data.gov naming; ASHRAE refrigerant numbers; blend trade names from
+EPA SNAP.
 }
 \usage{
 gas_synonyms

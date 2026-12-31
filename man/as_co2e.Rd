@@ -9,7 +9,8 @@ as_co2e(value, gas, ar = "AR6", horizon = 100)
 \arguments{
 \item{value}{Numeric vector of gas quantities (any consistent mass unit).}
 
-\item{gas}{Character vector of gas identifiers, recycled against \code{value}.}
+\item{gas}{Character vector of gas or refrigerant blend
+identifiers, passed to \code{\link[=gwp]{gwp()}} and recycled against \code{value}.}
 
 \item{ar}{Assessment report: one of \code{"AR4"}, \code{"AR5"}, \code{"AR6"}.}
 
@@ -24,5 +25,6 @@ Convert a mass of greenhouse gas to CO2-equivalent
 }
 \examples{
 as_co2e(10, gas = "HFC-134a", ar = "AR6", horizon = 100)
+as_co2e(10, gas = "R-410A", ar = "AR4", horizon = 100)
 
 }

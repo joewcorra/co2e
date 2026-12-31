@@ -29,10 +29,8 @@ test_that("standardize_gas() matches a documented synonym", {
   expect_equal(result$match_type, "synonym")
 })
 
-test_that("standardize_gas() does not resolve ASHRAE R-number names (blends deferred)", {
-  # R-134a is the ASHRAE refrigerant number for HFC-134a. Blend/R-number
-  # synonyms are an intentionally deferred feature (see gases$is_blend),
-  # so this should stay unmatched rather than silently start passing.
-  result <- standardize_gas("R-134a")
-  expect_equal(result$match_type, "unmatched")
+test_that("standardize_gas() resolves ASHRAE numbers and blend trade names", {
+  result <- standardize_gas(c("R-134a", "R410a", "Puron"))
+  expect_equal(result$gas_id, c("HFC-134a", "R-410A", "R-410A"))
+  expect_equal(result$match_type, c("synonym", "gas_id", "synonym"))
 })

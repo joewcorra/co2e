@@ -7,23 +7,25 @@
 \format{
 A tibble with columns:
 \describe{
-\item{gas_id}{Canonical gas identifier.}
-\item{formula}{Chemical formula.}
-\item{cas}{CAS Registry Number.}
+\item{gas_id}{Canonical gas identifier. For blends, the ASHRAE number
+(e.g. \code{"R-410A"}), or the trade name if there is no number.}
+\item{formula}{Chemical formula; \code{NA} for blends.}
+\item{cas}{CAS Registry Number; \code{NA} for blends.}
 \item{gas_group}{One of \code{"HFC"}, \code{"HCFC"}, \code{"CFC"}, \code{"halon"}, \code{"PFC"},
-\code{"other"}.}
-\item{is_blend}{Logical; always \code{FALSE} in the current release (blends
-are not yet in scope).}
+\code{"HFO"}, \code{"hydrocarbon"}, \code{"blend"}, \code{"other"}.}
+\item{is_blend}{Logical; \code{TRUE} for refrigerant blends. Not every blend
+has a GWP in \link{gwp_values}.}
 }
 }
 \source{
 Formula and CAS from IPCC AR6 WGI Chapter 7 Supplementary
-Material, Table 7.SM.7.
+Material, Table 7.SM.7. Blends from EPA SNAP,
+\url{https://www.epa.gov/snap/compositions-refrigerant-blends}.
 }
 \usage{
 gases
 }
 \description{
-One row per substance covered by the package.
+One row per substance or refrigerant blend covered by the package.
 }
 \keyword{datasets}

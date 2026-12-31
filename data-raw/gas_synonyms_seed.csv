@@ -13,3 +13,36 @@ PFC-C-318,Perfluorocyclobutane,common_name,"EPA/Federal LCA Commons name"
 CH4,Methane,common_name,"EPA/Federal LCA Commons name; also generic AR4/AR5 methane value (no fossil/non-fossil split)"
 N2O,Nitrous oxide,common_name,"EPA/Federal LCA Commons name"
 CO2,Carbon dioxide,common_name,"EPA/Federal LCA Commons name"
+HFC-23,R-23,ashrae_number,ASHRAE refrigerant number
+HFC-32,R-32,ashrae_number,ASHRAE refrigerant number
+HFC-125,R-125,ashrae_number,ASHRAE refrigerant number
+HFC-134a,R-134a,ashrae_number,ASHRAE refrigerant number
+HFC-143a,R-143a,ashrae_number,ASHRAE refrigerant number
+HFC-152a,R-152a,ashrae_number,ASHRAE refrigerant number
+HFC-227ea,R-227ea,ashrae_number,ASHRAE refrigerant number
+HFC-236fa,R-236fa,ashrae_number,ASHRAE refrigerant number
+HFC-245fa,R-245fa,ashrae_number,ASHRAE refrigerant number
+HFC-365mfc,R-365mfc,ashrae_number,ASHRAE refrigerant number
+HFC-43-10mee,R-43-10mee,ashrae_number,ASHRAE refrigerant number
+CFC-11,R-11,ashrae_number,ASHRAE refrigerant number
+CFC-12,R-12,ashrae_number,ASHRAE refrigerant number
+CFC-113,R-113,ashrae_number,ASHRAE refrigerant number
+CFC-114,R-114,ashrae_number,ASHRAE refrigerant number
+CFC-115,R-115,ashrae_number,ASHRAE refrigerant number
+HCFC-22,R-22,ashrae_number,ASHRAE refrigerant number
+HCFC-141b,R-141b,ashrae_number,ASHRAE refrigerant number
+HCFC-142b,R-142b,ashrae_number,ASHRAE refrigerant number
+PFC-14,R-14,ashrae_number,ASHRAE refrigerant number
+PFC-116,R-116,ashrae_number,ASHRAE refrigerant number
+PFC-218,R-218,ashrae_number,ASHRAE refrigerant number
+PFC-C-318,R-C318,ashrae_number,ASHRAE refrigerant number
+Halon-1211,R-12B1,ashrae_number,ASHRAE refrigerant number
+Halon-1301,R-13B1,ashrae_number,ASHRAE refrigerant number
+CO2,R-744,ashrae_number,ASHRAE refrigerant number
+N2O,R-744A,ashrae_number,ASHRAE refrigerant number
+CH4,R-50,ashrae_number,ASHRAE refrigerant number
+HCFC-124,R-124,ashrae_number,ASHRAE refrigerant number
+HFO-1234yf,R-1234yf,ashrae_number,ASHRAE refrigerant number
+HFO-1234ze(E),R-1234ze(E),ashrae_number,ASHRAE refrigerant number
+R-1270,Propylene,common_name,Common name
+R-1270,Propene,common_name,IUPAC name

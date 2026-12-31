@@ -7,19 +7,22 @@
 gwp_compare(gas, horizon = 100)
 }
 \arguments{
-\item{gas}{A single gas identifier (e.g. \code{"HFC-134a"}).}
+\item{gas}{A single gas identifier (e.g. \code{"HFC-134a"} or \code{"R-410A"}).}
 
 \item{horizon}{Time horizon in years: one of \code{20}, \code{100}, \code{500}.
 Defaults to \code{100}.}
 }
 \value{
 A tibble with one row per assessment report that reports a value
-for \code{gas} at the given horizon, columns \code{ar} and \code{gwp}.
+for \code{gas} at the given horizon, columns \code{ar} and \code{gwp}. For a blend,
+reports that lack a GWP for any component are left out; see
+\link{blend_composition}.
 }
 \description{
 Compare a gas's GWP across IPCC Assessment Reports
 }
 \examples{
 gwp_compare("CFC-11")
+gwp_compare("R-410A")
 
 }

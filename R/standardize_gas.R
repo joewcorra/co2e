@@ -19,13 +19,18 @@ normalize_key <- function(x) {
 #' insensitive) comparison. No fuzzy matching is performed - an unmatched
 #' name returns `NA`, it is never guessed at.
 #'
+#' Documented names include ASHRAE refrigerant numbers (`"R-134a"`) and
+#' refrigerant blend trade names (`"Puron"`). Blends use their ASHRAE number as
+#' `gas_id`, so `"R410a"` matches `"R-410A"`. A matched blend may still have no
+#' GWP; see [blend_composition].
+#'
 #' @param x Character vector of gas names as they appear in your data.
 #'
 #' @return A tibble with columns `input`, `gas_id` (`NA` if unmatched), and
 #'   `match_type` (`"gas_id"`, `"synonym"`, or `"unmatched"`).
 #'
 #' @examples
-#' standardize_gas(c("HFC-134a", "R-134a", "not a real gas"))
+#' standardize_gas(c("HFC-134a", "R-134a", "R410a", "Puron", "not a real gas"))
 #'
 #' @export
 standardize_gas <- function(x) {

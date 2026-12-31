@@ -9,3 +9,5 @@
 ^cran-comments\.md$
 ^co2e\.Rcheck$
 ^co2e_.*\.tar\.gz$
+^CRAN-SUBMISSION$
+^TODO\.md$

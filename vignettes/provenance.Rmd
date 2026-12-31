@@ -20,8 +20,8 @@ library(co2e)
 
 ## Overview
 
-`co2e` bundles three lookup tables (`gwp_values`, `gases`, `gas_synonyms`),
-built from a small set of source files in `data-raw/`. This vignette
+`co2e` bundles four lookup tables (`gwp_values`, `gases`, `gas_synonyms`,
+`blend_composition`), built from a small set of source files in `data-raw/`. This vignette
 documents where each value comes from and the choices made assembling them,
 so a user checking a specific GWP figure against a published table can
 trace it back to its source.
@@ -30,13 +30,16 @@ trace it back to its source.
 
 | File | Contents | Source |
 |---|---|---|
-| `gwp_shortlist_epa.csv` | GWP values by gas, IPCC Assessment Report, and time horizon | EPA/data.gov IPCC AR4-AR6 GWPs (Federal LCA Commons), [doi:10.23719/1529821](https://doi.org/10.23719/1529821); AR6 methane fossil/non-fossil split rows from the GHG Protocol's *Global Warming Potential Values* (August 2024) |
+| `gwp_shortlist_epa.csv` | GWP values by gas, IPCC Assessment Report, and time horizon | EPA/data.gov IPCC AR4-AR6 GWPs (Federal LCA Commons), [doi:10.23719/1529821](https://doi.org/10.23719/1529821); AR6 methane fossil/non-fossil split rows from the GHG Protocol's *Global Warming Potential Values* (August 2024); AR6 HFO-1234ze(E) from IPCC AR6 WGI Chapter 7 Supplementary Material, Table 7.SM.7 (via the chrisroadmap/ar6 CSV mirror); AR4 ethane, propane, butane, and propylene from IPCC AR4 WGI Chapter 2, Table 2.15 |
 | `gas_identity.csv` | Chemical formula and CAS Registry Number per gas | IPCC AR6 WGI Chapter 7 Supplementary Material, Table 7.SM.7 (via the chrisroadmap/ar6 CSV mirror); `gas_group` assigned manually |
-| `gas_synonyms_seed.csv` | Documented alternate names per gas | GHG Protocol *Global Warming Potential Values* (August 2024) footnotes, IPCC AR6 Table 7.SM.7, and EPA/data.gov naming |
+| `gas_synonyms_seed.csv` | Documented alternate names per gas | GHG Protocol *Global Warming Potential Values* (August 2024) footnotes, IPCC AR6 Table 7.SM.7, and EPA/data.gov naming; ASHRAE refrigerant numbers |
+| `blend_composition.csv` | Refrigerant blend components by mass | EPA SNAP, [Compositions of Refrigerant Blends](https://www.epa.gov/snap/compositions-refrigerant-blends), extracted from `epa_ref_blends.xlsx` by `blend_composition.R` |
 
 `gas_synonyms` also includes each gas's EPA/data.gov name, added
 automatically from `gwp_shortlist_epa.csv`'s `epa_name` column during the
-build (see `data-raw/build_data.R`).
+build (see `data-raw/build_data.R`), and the blend trade names from
+`blend_composition.csv`. One trade name is left out: "GHG", listed for R-406A,
+because in most datasets it means "greenhouse gas".
 
 ## AR6 values are taken from the final published tables
 
@@ -50,12 +53,83 @@ Protocol's Global Warming Potential Values, August 2024) rather than the
 literal printed table for these two substances. This is the only known 
 discrepancy between co2e and the printed Table 7.SM.7.
 
+## Refrigerant blend GWPs are calculated
+
+Blend GWPs do not come from an IPCC table. Each is the mass-weighted mean of
+the blend's component GWPs, for the same assessment report and time horizon.
+R-410A, for example, is half HFC-32 and half HFC-125:
+
+```{r}
+gwp("R-410A", ar = "AR4", horizon = 100)
+0.5 * gwp("HFC-32", ar = "AR4") + 0.5 * gwp("HFC-125", ar = "AR4")
+```
+
+Results are not rounded to whole numbers, so they can differ slightly from
+published blend values.
+
+### Components assumed to be zero
+
+Isobutane (R-600a), propylene (R-1270), and isopentane (R-601a) have no citable
+GWP for most reports. Where one is missing, co2e assumes it is zero when
+calculating a blend. This is an assumption, not published data. The `source`
+column of `gwp_values` names each component it was applied to.
+
+The effect is small: these components make up at most 4 percent of any blend
+the assumption is applied to, and the 100-year GWPs of similar hydrocarbons are
+5.5 or less. R-441A is left out because it is all hydrocarbon, so the
+assumption would matter. These three substances have no GWP of their own, apart
+from propylene in AR4 at 100 years.
+
+### Blends without a GWP
+
+If any other component has no GWP for a report, `gwp()` returns `NA` for the
+blend and names the missing components in a warning. These are the gaps at the
+100-year horizon:
+
+```{r}
+blend_composition |>
+  dplyr::cross_join(data.frame(ar = c("AR4", "AR5", "AR6"))) |>
+  dplyr::anti_join(
+    dplyr::filter(gwp_values, horizon == 100),
+    by = c("blend" = "gas_id", "ar")
+  ) |>
+  dplyr::anti_join(
+    dplyr::filter(gwp_values, horizon == 100),
+    by = c("component" = "gas_id", "ar")
+  ) |>
+  dplyr::summarise(
+    missing_components = paste(component, collapse = ", "),
+    .by = c(blend, ar)
+  ) |>
+  knitr::kable()
+```
+
+Notes on component GWPs:
+
+- **Coverage** mostly follows the EPA/data.gov dataset, which has no values for
+  the HFOs in AR4, and none for hydrocarbons before AR6.
+- **AR4 hydrocarbon values** come from IPCC AR4 Table 2.15, which gives only
+  100-year values. They are indirect GWPs, counting effects on methane and
+  ozone, so they are not comparable with the much smaller AR6 values.
+- **HFO-1234ze(E)** has no AR6 value in the EPA dataset, so its AR6 values come
+  from IPCC Table 7.SM.7 instead. The EPA dataset's AR6 value for
+  1,3,3,3-tetrafluoropropene is for the Z isomer, a different substance, and is
+  not used.
+- **HFO-1234yf** is listed as 1 in AR5 for both horizons. That is a rounded
+  figure; AR6 gives 0.501 at 100 years.
+
+Notes on the source table:
+
+- **R-426A** is corrected. EPA lists its 0.6 percent component as isobutane
+  (R-600a), but a safety data sheet for RS-24 gives isopentane (R-601a).
+- **KDD6** is excluded because its composition is not given as numbers.
+- **Free Zone** adds up to 98 percent. The other 2 percent is a lubricant,
+  which counts as zero in the GWP.
+
 ## Scope
 
-- **Single substances only.** `gases$is_blend` is currently always `FALSE`
-  - refrigerant blends (e.g. R-410A) and ASHRAE R-number naming generally
-  are not yet in scope. `standardize_gas()` will return `"unmatched"` for
-  R-number names like `"R-134a"` until blend support is added.
+- **Single substances and refrigerant blends.** Blends are limited to those in
+  the EPA SNAP table and are flagged by `gases$is_blend`.
 - **Three time horizons.** Only the 20-, 100-, and 500-year GWP horizons
   are included, matching what the source tables report.
 
@@ -66,5 +140,8 @@ The tables shipped in `data/` are built from the CSVs in `data-raw/` by
 after editing a source CSV:
 
 ```r
+# Only needed if the EPA blend workbook changes
+source("data-raw/blend_composition.R")
+
 source("data-raw/build_data.R")
 ```
